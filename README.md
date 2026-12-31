@@ -6,13 +6,6 @@ Built for **MA301 — Probability & Statistics** (Section F25-CS-A, Fall 2026, N
 
 **Live Web App:** https://wikiguard-ma301.vercel.app
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![MediaWiki API](https://img.shields.io/badge/MediaWiki-Action%20%26%20REST%20API-006699?logo=wikipedia&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
-
 ![WikiGuard Live Article Check Interface](Documents/assets/wikiguard_live_app_showcase.png)
 
 ![WikiGuard Article Reliability & Source Trust Popup](Documents/assets/wikiguard_popup_preview.png)
@@ -38,12 +31,6 @@ Built for **MA301 — Probability & Statistics** (Section F25-CS-A, Fall 2026, N
 - **Statistical Analysis & Visualization:** Python 3.10+, `numpy`, `scipy`, `matplotlib`, `requests`
 - **Document & Presentation Automation:** `python-docx`, `python-pptx`
 - **Hosting & Deployment:** Vercel (static frontend)
-
----
-
-## Tags / Topics
-
-`wikipedia` · `mediawiki-api` · `reliability-index` · `probability-and-statistics` · `data-analysis` · `edit-storms` · `vanilla-javascript` · `python` · `scipy` · `matplotlib` · `vercel`
 
 ---
 
