@@ -1,0 +1,33 @@
+{
+  "source_api": "https://en.wikipedia.org/w/api.php",
+  "source_frame_page": "Wikipedia:Vital articles/Level/3",
+  "population_N": 999,
+  "sample_n": 100,
+  "sampling_fraction_n_over_N": 0.1001,
+  "fpc_applicable_gt_0_05": true,
+  "random_seed": 42,
+  "window_start_utc": "2026-11-26T12:00:00Z",
+  "window_end_utc": "2026-12-26T12:00:00Z",
+  "window_days": 30,
+  "collected_at_utc": "2026-12-26T12:37:20Z",
+  "columns": [
+    "sample_id",
+    "pageid",
+    "title",
+    "article_size_bytes",
+    "article_size_kb",
+    "edits_30d",
+    "unique_editors_30d",
+    "anon_temp_edits_30d",
+    "reverted_edits_30d",
+    "revert_actions_30d",
+    "revert_involved_edits_30d",
+    "minor_edits_30d",
+    "is_protected",
+    "protection_level",
+    "protection_expiry",
+    "edits_per_day",
+    "anon_share_pct",
+    "reverted_share_pct"
+  ]
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WikiGuard — When Should Wikipedia Lock an Article? | MA301 Project</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23111111'/%3E%3Crect x='10' y='14' width='12' height='10' rx='2' fill='%23FF6B2B'/%3E%3Cpath d='M12 14V11a4 4 0 0 1 8 0v3' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVBAR (Cream #FFFFFF + Sleek Search Bar matching reference) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-diamond">◆</span>
+        <span class="brand-name">WikiGuard</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top" class="nav-kpr-link active" data-scramble="HOME">HOME</a>
+        <a href="#scanner" class="nav-kpr-link" data-scramble="LIVE SCANNER">LIVE SCANNER</a>
+        <a href="#scanner" class="nav-kpr-link" data-nav-cat="trending" data-scramble="TRENDING">TRENDING</a>
+        <a href="#scanner" class="nav-kpr-link" data-nav-cat="featured" data-scramble="FEATURED">FEATURED</a>
+      </nav>
+
+      <!-- Reference-matched rounded search bar inside navigation -->
+      <div class="nav-search-wrap" id="navSearchWrap">
+        <div class="nav-search-bar">
+          <input
+            id="wikiSearchInput"
+            type="text"
+            class="nav-search-input"
+            placeholder="Search article"
+            autocomplete="off"
+            aria-label="Search Wikipedia article"
+          />
+          <button id="scanBtn" class="nav-search-icon-btn" type="button" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+        <ul id="autocompleteList" class="autocomplete-list hidden"></ul>
+      </div>
+    </div>
+    <div id="navScrollProgress" class="nav-scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- HERO SECTION (Cream #FFFFFF — Big Leaf Energy Image 1 layout) -->
+  <section id="top" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h1 class="hero-title">
+          <span class="ink-forest">Lock</span><br />
+          <span class="ink-coral">smart</span>
+        </h1>
+        <p class="hero-sub">
+          “An ounce of prevention is worth a pound of cure.”
+          <span class="hero-quote-author">Benjamin Franklin</span>
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-circle">
+          <svg class="hero-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse class="hero-globe-shadow" cx="164" cy="286" rx="88" ry="12" fill="#111111" opacity="0.18" />
+            <g class="hero-globe-float">
+              <circle cx="160" cy="156" r="108" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+              <path d="M56 132 Q160 156 264 132" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M58 184 Q160 208 262 184" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M160 48 V264" stroke="#111111" stroke-width="3.2" />
+              <path d="M114 58 Q92 156 114 254" stroke="#111111" stroke-width="3.2" fill="none" />
+              <path d="M206 58 Q228 156 206 254" stroke="#111111" stroke-width="3.2" fill="none" />
+              <path d="M62 110 C82 65, 122 48, 160 48 C198 48, 238 65, 258 110 C235 96, 215 118, 195 106 C175 94, 155 122, 135 108 C115 94, 88 122, 62 110 Z" fill="#111111" />
+              <circle cx="160" cy="176" r="42" fill="#111111" stroke="#FFFFFF" stroke-width="5" />
+              <path d="M145 170 V159 C145 150.7 151.7 144 160 144 C168.3 144 175 150.7 175 159 V170" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              <rect x="138" y="168" width="44" height="32" rx="7" fill="#FF6B2B" />
+              <circle cx="160" cy="181" r="4.5" fill="#111111" />
+              <path d="M158 183 L156.5 193 H163.5 L162 183 Z" fill="#111111" />
+            </g>
+          </svg>
+        </div>
+        <div class="hero-signal-dots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-stamp">
+          <span class="mono">LIVE</span>
+          <span class="mono">WIKI API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: DARK FOREST GREEN (#111111) — OPTIONS-ONLY DISCOVERY HUB (No pre-opened article!) -->
+  <section id="scanner" class="section-dark">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title light">Live article check</h2>
+        </div>
+        <!-- Scanner Search Bar (matching navigation bar) -->
+        <div class="nav-search-wrap scanner-search-wrap" id="scannerSearchWrap">
+          <div class="nav-search-bar scanner-search-bar">
+            <input
+              id="scannerSearchInput"
+              type="text"
+              class="nav-search-input"
+              placeholder="Search article"
+              autocomplete="off"
+              aria-label="Search Wikipedia article"
+            />
+            <button id="scannerScanBtn" class="nav-search-icon-btn" type="button" aria-label="Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <ul id="scannerAutocompleteList" class="autocomplete-list hidden"></ul>
+        </div>
+      </div>
+
+      <!-- Live Wikipedia Feed Category Tabs (100% dynamic — zero hardcoded articles!) -->
+      <div class="discovery-bar">
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <button class="pill-btn active" data-cat="trending" type="button">Trending Now</button>
+          <button class="pill-btn" data-cat="featured" type="button">Homepage Featured</button>
+          <button class="pill-btn" data-cat="news" type="button">In the News</button>
+          <button class="pill-btn" data-cat="live_edits" type="button">Edited Right Now</button>
+          <button class="pill-btn" data-cat="open_now" type="button">Open Only</button>
+        </div>
+        <button class="search-trigger-link mono" id="refreshFeedBtn" type="button">
+          ↻ Refresh live feed
+        </button>
+      </div>
+
+      <!-- Recent Searches Strip (appears after user searches) -->
+      <div id="recentSearchesBar" class="recent-bar hidden">
+        <span class="chip-label mono">Recent:</span>
+        <div id="recentChipsWrap" class="recent-chips"></div>
+        <button id="clearRecentBtn" class="clear-recent-btn mono" type="button">Clear</button>
+      </div>
+
+      <!-- Dynamic Live Wikipedia Cards Grid (Auto-updates from Wikipedia's Homepage & Trending APIs) -->
+      <div class="specimens-header">
+        <span id="optionsCountLabel" class="mono light-muted">LOADING LIVE WIKIPEDIA HOMEPAGE &amp; TRENDING FEED...</span>
+        <span id="feedDateBadge" class="mono coral-text">Live Wikipedia Feed</span>
+      </div>
+      <div id="optionsGrid" class="specimen-grid"></div>
+      <div id="showMoreWrap" class="show-more-wrap hidden">
+        <button id="showMoreFeedBtn" class="show-more-btn" type="button">Show more articles</button>
+        <button id="showLessFeedBtn" class="show-less-btn hidden" type="button">Show less</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE ARTICLE POP-UP MODAL (Appears ONLY after searching or clicking an option!) -->
+  <div id="articleModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="modal-dialog">
+      <div class="modal-top-bar">
+        <div id="resMetaTag" class="mono res-meta">LIVE WIKIPEDIA CHECK</div>
+        <div class="modal-top-actions">
+          <div id="resTierBadge" class="tier-badge tier-watch">SCANNING...</div>
+          <button id="closeModalBtn" class="modal-close-btn" type="button" aria-label="Close popup">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Xotoe-Style Loading Screen (shown before live article info appears) -->
+        <div id="modalLoadingState" class="modal-loading-state hidden" aria-live="polite">
+          <div class="loader-badge" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="14" width="18" height="13" rx="3" fill="#FF6B2B" stroke="#111111" stroke-width="2" />
+              <path d="M11 14V10.5C11 7.46 13.46 5 16.5 5C19.54 5 22 7.46 22 10.5V14" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="16" cy="20" r="2" fill="#111111" />
+            </svg>
+          </div>
+          <div class="loader-title" id="loaderArticleTitle">Scanning Wikipedia...</div>
+          <div class="loader-dots" aria-hidden="true">
+            <span>◆</span><span>◆</span><span>◆</span>
+          </div>
+          <div class="loader-bar-track" aria-hidden="true">
+            <div class="loader-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="modalContentWrap">
+        <div class="modal-head-row">
+          <div class="modal-head-left">
+            <h3 id="resTitle" class="res-title">Loading article...</h3>
+            <p id="resDesc" class="res-desc hidden"></p>
+
+            <div class="wiki-action-row" id="wikiActionRow">
+              <a id="btnReadWiki" class="wiki-btn-outline" href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">
+                Read on Wikipedia ↗
+              </a>
+              <a id="btnEditWiki" class="wiki-btn-edit hidden" href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">
+                Edit on Wikipedia ↗
+              </a>
+              <span id="editLockedNote" class="wiki-locked-note mono hidden"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Always-Visible 4-Metric Summary + Source Trust Box -->
+        <div class="metrics-trust-row">
+          <div class="live-metrics-grid">
+            <div class="metric-box">
+              <span class="m-lbl mono">ARTICLE SIZE</span>
+              <span id="mSize" class="m-val">—</span>
+            </div>
+            <div class="metric-box">
+              <span class="m-lbl mono">30-DAY EDITS</span>
+              <span id="mEdits" class="m-val">—</span>
+            </div>
+            <span id="mEditors" class="hidden">—</span>
+            <span id="mAnon" class="hidden">—</span>
+            <div class="metric-box">
+              <span class="m-lbl mono">UNDONE (REVERTS)</span>
+              <span id="mReverts" class="m-val coral-text">—</span>
+            </div>
+            <div class="metric-box">
+              <span class="m-lbl mono">CURRENT STATUS</span>
+              <span id="mProt" class="m-val">—</span>
+            </div>
+          </div>
+
+          <div id="trustBanner" class="trust-banner trust-neutral">
+            <div class="trust-banner-left">
+              <span id="trustLevelPill" class="trust-pill mono">CHECKING TRUST...</span>
+              <p id="trustSummaryText" class="trust-summary hidden"></p>
+            </div>
+            <div class="trust-score-box">
+              <span class="mono trust-score-lbl">SOURCE TRUST</span>
+              <strong id="trustScoreVal">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Tab Modal Switcher -->
+        <div class="modal-tabs" id="modalTabs" role="tablist">
+          <button class="modal-tab-btn active" data-mtab="overview" type="button">Overview &amp; MA301 Stats</button>
+          <button class="modal-tab-btn" data-mtab="editors" type="button">Who Just Edited <span id="tabEditorsCount" class="tab-count mono">0</span></button>
+          <button class="modal-tab-btn" data-mtab="sources" type="button">Reliable Sources <span id="tabSourcesCount" class="tab-count mono">0</span></button>
+        </div>
+
+        <!-- TAB 1: Overview & MA301 Stats -->
+        <div id="mtab-overview" class="modal-tab-pane">
+          <div class="stat-explain-grid">
+            <div class="stat-explain-box">
+              <div class="mono stat-tag">WHERE MA301 PROBABILITY &amp; STATS APPLY HERE</div>
+              <div id="resStatExplain" class="stat-points-list">Waiting for scan...</div>
+            </div>
+            <div class="stat-explain-box ols-solver-box">
+              <div class="mono stat-tag">OLS REGRESSION CHECK (LECTURE 12)</div>
+              <p id="resOlsExplain">ŷ = 1.64 + 0.0495x (valid inside 17 to 362 KB)</p>
+              <div class="ols-actions-row">
+                <button id="toggleOlsStepsBtn" class="ols-solve-btn" type="button" aria-expanded="false">See full solution</button>
+              </div>
+              <div id="olsStepsWrap" class="ols-steps-wrap hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Who Just Edited (Recent Live Revisions) -->
+        <div id="mtab-editors" class="modal-tab-pane hidden">
+          <div class="pane-intro mono">LATEST LIVE EDITS FROM WIKIPEDIA — SEE WHO CHANGED THIS PAGE &amp; IF IT WAS UNDONE</div>
+          <div id="recentEditsList" class="edits-list"></div>
+        </div>
+
+        <!-- TAB 3: Reliable Sources & Manipulation Check -->
+        <div id="mtab-sources" class="modal-tab-pane hidden">
+          <div class="sources-kpi-row">
+            <div class="src-kpi trusted">
+              <span class="mono">TRUSTED (EDU / GOV / NEWS)</span>
+              <strong id="srcTrustedCount">0</strong>
+            </div>
+            <div class="src-kpi general">
+              <span class="mono">GENERAL WEB SOURCES</span>
+              <strong id="srcGeneralCount">0</strong>
+            </div>
+            <div class="src-kpi caution">
+              <span class="mono">CAUTION (SOCIAL / BLOG)</span>
+              <strong id="srcCautionCount">0</strong>
+            </div>
+            <div class="src-kpi manip">
+              <span class="mono">MANIPULATION WATCH</span>
+              <strong id="srcManipStatus">—</strong>
+            </div>
+          </div>
+          <div class="pane-intro mono">LIVE SOURCES CITED ON THIS ARTICLE — CLICK ANY LINK TO VERIFY FACTS YOURSELF</div>
+          <div id="sourcesList" class="sources-list"></div>
+          <p class="source-disclaimer">
+            Note: Domain reputation and revert history give a fast trust signal to spot possible manipulation. Click any source above to double-check key claims directly.
+          </p>
+        </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalSearchAnotherBtn" class="wiki-btn-outline" type="button">Search another article</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER INFO MODAL (Description pages for all footer headings & links) -->
+  <div id="infoModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-dialog modal-info">
+      <div class="modal-top-bar">
+        <div id="infoModalKicker" class="mono res-meta">WIKIGUARD · INFO</div>
+        <button id="closeInfoModalBtn" class="modal-close-btn" type="button" aria-label="Close popup">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="infoModalTitle" class="res-title">Title</h3>
+        <blockquote id="infoModalQuote" class="info-modal-quote"></blockquote>
+        <div id="infoModalBody" class="info-modal-body"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="info-modal-actions">
+          <button id="infoModalCloseActionBtn" class="wiki-btn-outline" type="button">Close</button>
+          <button id="infoModalActionBtn" class="btn-coral-sm hidden" type="button">Explore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (Reference-matched: Left Brand CTA + Right Link Columns + Edge-to-Edge Giant Wordmark) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-left">
+          <div class="footer-app-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="14" width="18" height="13" rx="3" fill="#FF6B2B" />
+              <path d="M11 14V10.5C11 7.46 13.46 5 16.5 5C19.54 5 22 7.46 22 10.5V14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="16" cy="20" r="2" fill="#111111" />
+            </svg>
+          </div>
+          <div class="footer-cta-block">
+            <h3 class="footer-cta-title">Ready To Check Any Page?</h3>
+            <p class="footer-cta-sub">Live Wikipedia scanner for edits, locks, and sources:</p>
+            <div class="footer-cta-links">
+              <a href="#scanner" class="footer-arrow-link"><span aria-hidden="true">↘</span> Open Live Scanner</a>
+              <button type="button" id="footerFocusSearchBtn" class="footer-arrow-link"><span aria-hidden="true">↘</span> Search Any Article</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 class="mono">ABOUT</h4>
+            <button type="button" class="footer-link-btn" data-info-topic="home">Home</button>
+            <button type="button" class="footer-link-btn" data-info-topic="liveScanner">Live Scanner</button>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">EXPLORE</h4>
+            <button type="button" class="footer-link-btn" data-info-topic="searchArticle">Search Article</button>
+            <button type="button" class="footer-link-btn" data-info-topic="featuredPages">Featured Pages</button>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">SIGNALS</h4>
+            <button type="button" class="footer-link-btn" data-info-topic="editVelocity">Edit Velocity</button>
+            <button type="button" class="footer-link-btn" data-info-topic="sourceTrust">Source Trust</button>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">SOURCE</h4>
+            <button type="button" class="footer-link-btn" data-info-topic="mediawikiApi">MediaWiki API</button>
+            <button type="button" class="footer-link-btn" data-info-topic="protectionPolicy">Protection Policy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-giant">WikiGuard</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

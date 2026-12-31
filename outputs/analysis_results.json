@@ -1,0 +1,998 @@
+{
+  "metadata": {
+    "source_api": "https://en.wikipedia.org/w/api.php",
+    "source_frame_page": "Wikipedia:Vital articles/Level/3",
+    "population_N": 999,
+    "sample_n": 100,
+    "sampling_fraction_n_over_N": 0.1001,
+    "fpc_applicable_gt_0_05": true,
+    "random_seed": 42,
+    "window_start_utc": "2026-11-26T12:00:00Z",
+    "window_end_utc": "2026-12-26T12:00:00Z",
+    "window_days": 30,
+    "collected_at_utc": "2026-12-26T12:37:20Z",
+    "columns": [
+      "sample_id",
+      "pageid",
+      "title",
+      "article_size_bytes",
+      "article_size_kb",
+      "edits_30d",
+      "unique_editors_30d",
+      "anon_temp_edits_30d",
+      "reverted_edits_30d",
+      "revert_actions_30d",
+      "revert_involved_edits_30d",
+      "minor_edits_30d",
+      "is_protected",
+      "protection_level",
+      "protection_expiry",
+      "edits_per_day",
+      "anon_share_pct",
+      "reverted_share_pct"
+    ]
+  },
+  "descriptive": {
+    "article_size_kb": {
+      "variable": "article_size_kb",
+      "n": 100,
+      "n_positive": 100,
+      "n_zeros": 0,
+      "min": 17.43,
+      "max": 362.15,
+      "range": 344.72,
+      "mean_AM": 119.0685,
+      "mean_AM_positive_only": 119.0685,
+      "geometric_mean_GM": 96.1985,
+      "harmonic_mean_HM": 75.9745,
+      "am_ge_gm_ge_hm_holds": true,
+      "median": 99.33,
+      "ungrouped_mode": [
+        17.43,
+        18.15,
+        21.31
+      ],
+      "ungrouped_mode_freq": 1,
+      "empirical_mode_3Med_minus_2Mean": 59.853,
+      "Q1": 58.3325,
+      "Q2": 99.33,
+      "Q3": 154.54,
+      "P10": 44.024,
+      "P90": 235.043,
+      "IQR": 96.2075,
+      "QD": 48.1038,
+      "MD": 62.027,
+      "variance_s2": 5843.1513,
+      "std_dev_s": 76.4405,
+      "CV_pct": 64.2,
+      "coeff_range": 0.9082,
+      "coeff_qd": 0.4519,
+      "skewness_direction": "Positively (Right) Skewed (Mean > Median)",
+      "empirical_rule_within_1s_pct": 72.0,
+      "empirical_rule_within_2s_pct": 98.0,
+      "empirical_rule_within_3s_pct": 99.0
+    },
+    "edits_30d": {
+      "variable": "edits_30d",
+      "n": 100,
+      "n_positive": 91,
+      "n_zeros": 9,
+      "min": 0.0,
+      "max": 85.0,
+      "range": 85.0,
+      "mean_AM": 7.53,
+      "mean_AM_positive_only": 8.2747,
+      "geometric_mean_GM": 5.2178,
+      "harmonic_mean_HM": 3.4234,
+      "am_ge_gm_ge_hm_holds": true,
+      "median": 5.0,
+      "ungrouped_mode": [
+        2.0
+      ],
+      "ungrouped_mode_freq": 11,
+      "empirical_mode_3Med_minus_2Mean": -0.06,
+      "Q1": 2.0,
+      "Q2": 5.0,
+      "Q3": 9.0,
+      "P10": 1.0,
+      "P90": 14.2,
+      "IQR": 7.0,
+      "QD": 3.5,
+      "MD": 5.8714,
+      "variance_s2": 110.5546,
+      "std_dev_s": 10.5145,
+      "CV_pct": 139.63,
+      "coeff_range": 1.0,
+      "coeff_qd": 0.6364,
+      "skewness_direction": "Positively (Right) Skewed (Mean > Median)",
+      "empirical_rule_within_1s_pct": 92.0,
+      "empirical_rule_within_2s_pct": 96.0,
+      "empirical_rule_within_3s_pct": 99.0
+    },
+    "unique_editors_30d": {
+      "variable": "unique_editors_30d",
+      "n": 100,
+      "n_positive": 91,
+      "n_zeros": 9,
+      "min": 0.0,
+      "max": 18.0,
+      "range": 18.0,
+      "mean_AM": 4.22,
+      "mean_AM_positive_only": 4.6374,
+      "geometric_mean_GM": 3.6804,
+      "harmonic_mean_HM": 2.8199,
+      "am_ge_gm_ge_hm_holds": true,
+      "median": 4.0,
+      "ungrouped_mode": [
+        2.0
+      ],
+      "ungrouped_mode_freq": 14,
+      "empirical_mode_3Med_minus_2Mean": 3.56,
+      "Q1": 2.0,
+      "Q2": 4.0,
+      "Q3": 6.0,
+      "P10": 1.0,
+      "P90": 8.0,
+      "IQR": 4.0,
+      "QD": 2.0,
+      "MD": 2.524,
+      "variance_s2": 10.5168,
+      "std_dev_s": 3.243,
+      "CV_pct": 76.85,
+      "coeff_range": 1.0,
+      "coeff_qd": 0.5,
+      "skewness_direction": "Positively (Right) Skewed (Mean > Median)",
+      "empirical_rule_within_1s_pct": 75.0,
+      "empirical_rule_within_2s_pct": 96.0,
+      "empirical_rule_within_3s_pct": 99.0
+    },
+    "reverted_edits_30d": {
+      "variable": "reverted_edits_30d",
+      "n": 100,
+      "n_positive": 38,
+      "n_zeros": 62,
+      "min": 0.0,
+      "max": 16.0,
+      "range": 16.0,
+      "mean_AM": 0.89,
+      "mean_AM_positive_only": 2.3421,
+      "geometric_mean_GM": 1.7277,
+      "harmonic_mean_HM": 1.4409,
+      "am_ge_gm_ge_hm_holds": true,
+      "median": 0.0,
+      "ungrouped_mode": [
+        0.0
+      ],
+      "ungrouped_mode_freq": 62,
+      "empirical_mode_3Med_minus_2Mean": -1.78,
+      "Q1": 0.0,
+      "Q2": 0.0,
+      "Q3": 1.0,
+      "P10": 0.0,
+      "P90": 2.1,
+      "IQR": 1.0,
+      "QD": 0.5,
+      "MD": 1.1036,
+      "variance_s2": 3.9575,
+      "std_dev_s": 1.9893,
+      "CV_pct": 223.52,
+      "coeff_range": 1.0,
+      "coeff_qd": 1.0,
+      "skewness_direction": "Positively (Right) Skewed (Mean > Median)",
+      "empirical_rule_within_1s_pct": 90.0,
+      "empirical_rule_within_2s_pct": 98.0,
+      "empirical_rule_within_3s_pct": 98.0
+    }
+  },
+  "frequency_tables": {
+    "article_size_kb": {
+      "n": 100,
+      "sturges_k_exact": 7.644,
+      "classes_k": 8,
+      "class_width_h": 45.0,
+      "edges": [
+        15.0,
+        60.0,
+        105.0,
+        150.0,
+        195.0,
+        240.0,
+        285.0,
+        330.0,
+        375.0
+      ],
+      "classes": [
+        {
+          "class_index": 1,
+          "lower_boundary": 15.0,
+          "upper_boundary": 60.0,
+          "interval_label": "15 \u2013 <60",
+          "midpoint_x": 37.5,
+          "frequency_f": 31,
+          "relative_freq": 0.31,
+          "pct_freq": 31.0,
+          "cum_freq_less_than": 31,
+          "cum_freq_more_than": 100,
+          "fx": 1162.5
+        },
+        {
+          "class_index": 2,
+          "lower_boundary": 60.0,
+          "upper_boundary": 105.0,
+          "interval_label": "60 \u2013 <105",
+          "midpoint_x": 82.5,
+          "frequency_f": 23,
+          "relative_freq": 0.23,
+          "pct_freq": 23.0,
+          "cum_freq_less_than": 54,
+          "cum_freq_more_than": 69,
+          "fx": 1897.5
+        },
+        {
+          "class_index": 3,
+          "lower_boundary": 105.0,
+          "upper_boundary": 150.0,
+          "interval_label": "105 \u2013 <150",
+          "midpoint_x": 127.5,
+          "frequency_f": 19,
+          "relative_freq": 0.19,
+          "pct_freq": 19.0,
+          "cum_freq_less_than": 73,
+          "cum_freq_more_than": 46,
+          "fx": 2422.5
+        },
+        {
+          "class_index": 4,
+          "lower_boundary": 150.0,
+          "upper_boundary": 195.0,
+          "interval_label": "150 \u2013 <195",
+          "midpoint_x": 172.5,
+          "frequency_f": 8,
+          "relative_freq": 0.08,
+          "pct_freq": 8.0,
+          "cum_freq_less_than": 81,
+          "cum_freq_more_than": 27,
+          "fx": 1380.0
+        },
+        {
+          "class_index": 5,
+          "lower_boundary": 195.0,
+          "upper_boundary": 240.0,
+          "interval_label": "195 \u2013 <240",
+          "midpoint_x": 217.5,
+          "frequency_f": 9,
+          "relative_freq": 0.09,
+          "pct_freq": 9.0,
+          "cum_freq_less_than": 90,
+          "cum_freq_more_than": 19,
+          "fx": 1957.5
+        },
+        {
+          "class_index": 6,
+          "lower_boundary": 240.0,
+          "upper_boundary": 285.0,
+          "interval_label": "240 \u2013 <285",
+          "midpoint_x": 262.5,
+          "frequency_f": 8,
+          "relative_freq": 0.08,
+          "pct_freq": 8.0,
+          "cum_freq_less_than": 98,
+          "cum_freq_more_than": 10,
+          "fx": 2100.0
+        },
+        {
+          "class_index": 7,
+          "lower_boundary": 285.0,
+          "upper_boundary": 330.0,
+          "interval_label": "285 \u2013 <330",
+          "midpoint_x": 307.5,
+          "frequency_f": 1,
+          "relative_freq": 0.01,
+          "pct_freq": 1.0,
+          "cum_freq_less_than": 99,
+          "cum_freq_more_than": 2,
+          "fx": 307.5
+        },
+        {
+          "class_index": 8,
+          "lower_boundary": 330.0,
+          "upper_boundary": 375.0,
+          "interval_label": "330 \u2013 375",
+          "midpoint_x": 352.5,
+          "frequency_f": 1,
+          "relative_freq": 0.01,
+          "pct_freq": 1.0,
+          "cum_freq_less_than": 100,
+          "cum_freq_more_than": 1,
+          "fx": 352.5
+        }
+      ],
+      "grouped_mean": 115.8,
+      "grouped_median": 97.1739,
+      "grouped_mode": 50.7692
+    },
+    "edits_30d": {
+      "n": 100,
+      "sturges_k_exact": 7.644,
+      "classes_k": 8,
+      "class_width_h": 11.0,
+      "edges": [
+        0.0,
+        11.0,
+        22.0,
+        33.0,
+        44.0,
+        55.0,
+        66.0,
+        77.0,
+        88.0
+      ],
+      "classes": [
+        {
+          "class_index": 1,
+          "lower_boundary": 0.0,
+          "upper_boundary": 11.0,
+          "interval_label": "0 \u2013 <11",
+          "midpoint_x": 5.5,
+          "frequency_f": 83,
+          "relative_freq": 0.83,
+          "pct_freq": 83.0,
+          "cum_freq_less_than": 83,
+          "cum_freq_more_than": 100,
+          "fx": 456.5
+        },
+        {
+          "class_index": 2,
+          "lower_boundary": 11.0,
+          "upper_boundary": 22.0,
+          "interval_label": "11 \u2013 <22",
+          "midpoint_x": 16.5,
+          "frequency_f": 10,
+          "relative_freq": 0.1,
+          "pct_freq": 10.0,
+          "cum_freq_less_than": 93,
+          "cum_freq_more_than": 17,
+          "fx": 165.0
+        },
+        {
+          "class_index": 3,
+          "lower_boundary": 22.0,
+          "upper_boundary": 33.0,
+          "interval_label": "22 \u2013 <33",
+          "midpoint_x": 27.5,
+          "frequency_f": 5,
+          "relative_freq": 0.05,
+          "pct_freq": 5.0,
+          "cum_freq_less_than": 98,
+          "cum_freq_more_than": 7,
+          "fx": 137.5
+        },
+        {
+          "class_index": 4,
+          "lower_boundary": 33.0,
+          "upper_boundary": 44.0,
+          "interval_label": "33 \u2013 <44",
+          "midpoint_x": 38.5,
+          "frequency_f": 1,
+          "relative_freq": 0.01,
+          "pct_freq": 1.0,
+          "cum_freq_less_than": 99,
+          "cum_freq_more_than": 2,
+          "fx": 38.5
+        },
+        {
+          "class_index": 5,
+          "lower_boundary": 44.0,
+          "upper_boundary": 55.0,
+          "interval_label": "44 \u2013 <55",
+          "midpoint_x": 49.5,
+          "frequency_f": 0,
+          "relative_freq": 0.0,
+          "pct_freq": 0.0,
+          "cum_freq_less_than": 99,
+          "cum_freq_more_than": 1,
+          "fx": 0.0
+        },
+        {
+          "class_index": 6,
+          "lower_boundary": 55.0,
+          "upper_boundary": 66.0,
+          "interval_label": "55 \u2013 <66",
+          "midpoint_x": 60.5,
+          "frequency_f": 0,
+          "relative_freq": 0.0,
+          "pct_freq": 0.0,
+          "cum_freq_less_than": 99,
+          "cum_freq_more_than": 1,
+          "fx": 0.0
+        },
+        {
+          "class_index": 7,
+          "lower_boundary": 66.0,
+          "upper_boundary": 77.0,
+          "interval_label": "66 \u2013 <77",
+          "midpoint_x": 71.5,
+          "frequency_f": 0,
+          "relative_freq": 0.0,
+          "pct_freq": 0.0,
+          "cum_freq_less_than": 99,
+          "cum_freq_more_than": 1,
+          "fx": 0.0
+        },
+        {
+          "class_index": 8,
+          "lower_boundary": 77.0,
+          "upper_boundary": 88.0,
+          "interval_label": "77 \u2013 88",
+          "midpoint_x": 82.5,
+          "frequency_f": 1,
+          "relative_freq": 0.01,
+          "pct_freq": 1.0,
+          "cum_freq_less_than": 100,
+          "cum_freq_more_than": 1,
+          "fx": 82.5
+        }
+      ],
+      "grouped_mean": 8.8,
+      "grouped_median": 6.6265,
+      "grouped_mode": 5.8526
+    }
+  },
+  "conditional_probability": {
+    "size_vs_storm": {
+      "row_event_A": "Large Article (>= 99.33 KB)",
+      "col_event_B": "Edit Storm (>= 10 edits/30d)",
+      "table": {
+        "A_and_B": 17,
+        "A_and_notB": 33,
+        "notA_and_B": 7,
+        "notA_and_notB": 43,
+        "row_A_total": 50,
+        "row_notA_total": 50,
+        "col_B_total": 24,
+        "col_notB_total": 76,
+        "grand_total": 100
+      },
+      "P_A": 0.5,
+      "P_B": 0.24,
+      "P_A_and_B": 0.17,
+      "P_A_times_P_B": 0.12,
+      "independence_gap_abs": 0.05,
+      "are_independent": false,
+      "P_B_given_A": 0.34,
+      "P_B_given_notA": 0.14,
+      "relative_risk_ratio": 2.429,
+      "total_prob_check_P_B": 0.24,
+      "bayes_P_A_given_B": 0.7083
+    },
+    "open_vs_revert": {
+      "row_event_A": "Open (Unprotected) Article",
+      "col_event_B": "Revert Incident (>= 1 reverted edit)",
+      "table": {
+        "A_and_B": 23,
+        "A_and_notB": 24,
+        "notA_and_B": 15,
+        "notA_and_notB": 38,
+        "row_A_total": 47,
+        "row_notA_total": 53,
+        "col_B_total": 38,
+        "col_notB_total": 62,
+        "grand_total": 100
+      },
+      "P_A": 0.47,
+      "P_B": 0.38,
+      "P_A_and_B": 0.23,
+      "P_A_times_P_B": 0.1786,
+      "independence_gap_abs": 0.0514,
+      "are_independent": false,
+      "P_B_given_A": 0.4894,
+      "P_B_given_notA": 0.283,
+      "relative_risk_ratio": 1.729,
+      "total_prob_check_P_B": 0.38,
+      "bayes_P_A_given_B": 0.6053
+    },
+    "open_vs_storm": {
+      "row_event_A": "Open (Unprotected) Article",
+      "col_event_B": "Edit Storm (>= 10 edits/30d)",
+      "table": {
+        "A_and_B": 7,
+        "A_and_notB": 40,
+        "notA_and_B": 17,
+        "notA_and_notB": 36,
+        "row_A_total": 47,
+        "row_notA_total": 53,
+        "col_B_total": 24,
+        "col_notB_total": 76,
+        "grand_total": 100
+      },
+      "P_A": 0.47,
+      "P_B": 0.24,
+      "P_A_and_B": 0.07,
+      "P_A_times_P_B": 0.1128,
+      "independence_gap_abs": 0.0428,
+      "are_independent": false,
+      "P_B_given_A": 0.1489,
+      "P_B_given_notA": 0.3208,
+      "relative_risk_ratio": 0.464,
+      "total_prob_check_P_B": 0.24,
+      "bayes_P_A_given_B": 0.2917
+    },
+    "large_vs_protected": {
+      "row_event_A": "Large Article (>= 99.33 KB)",
+      "col_event_B": "Already Protected",
+      "table": {
+        "A_and_B": 35,
+        "A_and_notB": 15,
+        "notA_and_B": 18,
+        "notA_and_notB": 32,
+        "row_A_total": 50,
+        "row_notA_total": 50,
+        "col_B_total": 53,
+        "col_notB_total": 47,
+        "grand_total": 100
+      },
+      "P_A": 0.5,
+      "P_B": 0.53,
+      "P_A_and_B": 0.35,
+      "P_A_times_P_B": 0.265,
+      "independence_gap_abs": 0.085,
+      "are_independent": false,
+      "P_B_given_A": 0.7,
+      "P_B_given_notA": 0.36,
+      "relative_risk_ratio": 1.944,
+      "total_prob_check_P_B": 0.53,
+      "bayes_P_A_given_B": 0.6604
+    }
+  },
+  "poisson_model": {
+    "lambda_mean": 7.53,
+    "theoretical_poisson_variance": 7.53,
+    "theoretical_poisson_sd": 2.7441,
+    "observed_sample_variance": 110.5546,
+    "observed_sample_sd": 10.5145,
+    "dispersion_ratio_var_over_mean": 14.682,
+    "P_X_eq_0_poisson": 0.000537,
+    "P_X_ge_10_poisson": 0.227,
+    "P_X_ge_20_poisson": 0.000117,
+    "observed_X_eq_0_pct": 9.0,
+    "observed_X_ge_10_pct": 24.0,
+    "observed_X_ge_20_pct": 7.0,
+    "buckets": [
+      {
+        "bucket": "0",
+        "observed_count": 9,
+        "observed_pct": 9.0,
+        "poisson_prob": 0.00054,
+        "expected_count": 0.05,
+        "diff_obs_minus_exp": 8.95
+      },
+      {
+        "bucket": "1\u20133",
+        "observed_count": 30,
+        "observed_pct": 30.0,
+        "poisson_prob": 0.05745,
+        "expected_count": 5.75,
+        "diff_obs_minus_exp": 24.25
+      },
+      {
+        "bucket": "4\u20136",
+        "observed_count": 23,
+        "observed_pct": 23.0,
+        "poisson_prob": 0.31608,
+        "expected_count": 31.61,
+        "diff_obs_minus_exp": -8.61
+      },
+      {
+        "bucket": "7\u20139",
+        "observed_count": 14,
+        "observed_pct": 14.0,
+        "poisson_prob": 0.3989,
+        "expected_count": 39.89,
+        "diff_obs_minus_exp": -25.89
+      },
+      {
+        "bucket": "10\u201314",
+        "observed_count": 14,
+        "observed_pct": 14.0,
+        "poisson_prob": 0.21643,
+        "expected_count": 21.64,
+        "diff_obs_minus_exp": -7.64
+      },
+      {
+        "bucket": "15\u201319",
+        "observed_count": 3,
+        "observed_pct": 3.0,
+        "poisson_prob": 0.01049,
+        "expected_count": 1.05,
+        "diff_obs_minus_exp": 1.95
+      },
+      {
+        "bucket": "20+",
+        "observed_count": 7,
+        "observed_pct": 7.0,
+        "poisson_prob": 0.00012,
+        "expected_count": 0.01,
+        "diff_obs_minus_exp": 6.99
+      }
+    ]
+  },
+  "sampling_and_ci": {
+    "population_N": 999,
+    "sample_n": 100,
+    "sampling_fraction_pct": 10.01,
+    "fpc_factor": 0.9491,
+    "edits_xbar": 7.53,
+    "edits_s": 10.5145,
+    "edits_SE_standard": 1.0514,
+    "edits_SE_fpc": 0.9979,
+    "raw_normal_check": {
+      "xbar_minus_1s": -2.98,
+      "z_at_0_edits": -0.7162,
+      "normal_P_X_lt_0_pct": 23.69,
+      "z_at_10_edits": 0.2349,
+      "normal_P_X_ge_10_pct": 40.71,
+      "observed_X_ge_10_pct": 24.0
+    },
+    "ci_edits_standard": {
+      "90%": {
+        "z_crit": 1.645,
+        "margin_of_error": 1.7296,
+        "lower": 5.8004,
+        "upper": 9.2596
+      },
+      "95%": {
+        "z_crit": 1.96,
+        "margin_of_error": 2.0608,
+        "lower": 5.4692,
+        "upper": 9.5908
+      },
+      "99%": {
+        "z_crit": 2.575,
+        "margin_of_error": 2.7075,
+        "lower": 4.8225,
+        "upper": 10.2375
+      }
+    },
+    "ci_edits_fpc": {
+      "90%": {
+        "z_crit": 1.645,
+        "margin_of_error": 1.6416,
+        "lower": 5.8884,
+        "upper": 9.1716
+      },
+      "95%": {
+        "z_crit": 1.96,
+        "margin_of_error": 1.956,
+        "lower": 5.574,
+        "upper": 9.486
+      },
+      "99%": {
+        "z_crit": 2.575,
+        "margin_of_error": 2.5697,
+        "lower": 4.9603,
+        "upper": 10.0997
+      }
+    },
+    "ci_size_95": {
+      "standard": [
+        104.09,
+        134.05
+      ],
+      "fpc_adjusted": [
+        104.85,
+        133.29
+      ]
+    },
+    "inverse_normal_size_P90_kb": 217.03,
+    "actual_size_P90_kb": 235.043
+  },
+  "hypothesis_test_9step": {
+    "step1_H0": "H0: mu <= 5.0 edits/30d (mean edit rate is within safe manual moderation limit)",
+    "step1_H1": "H1: mu > 5.0 edits/30d (mean edit rate exceeds safe manual moderation limit)",
+    "step2_tail": "Right-tailed (one-tailed) test",
+    "step3_alpha": 0.05,
+    "step4_formula": "Z = (x_bar - mu_0) / (s / sqrt(n))  [Case I: sigma unknown, n = 100 > 30]",
+    "step4_z_calc_standard": 2.4062,
+    "step4_z_calc_fpc": 2.5352,
+    "step5_z_crit_05": 1.645,
+    "step5_z_crit_01": 2.326,
+    "step5_rejection_region": "Reject H0 if Z > +1.645",
+    "step7_comparison": "Z_calc = +2.406 > +1.645 (also > +2.326 at alpha=0.01)",
+    "step8_decision": "REJECT H0",
+    "step9_conclusion": "At the 5% significance level (and even 1%), there is strong statistical evidence that the true mean 30-day edit rate across English Wikipedia's Level-3 Vital Articles exceeds the safe manual-review limit of 5 edits/month.",
+    "subgroups": {
+      "large_articles": {
+        "group": "Large (>= median KB)",
+        "n": 50,
+        "mean": 10.48,
+        "sd": 13.1959,
+        "se": 1.8662,
+        "z_calc": 2.9365,
+        "reject_H0_at_05": true
+      },
+      "short_articles": {
+        "group": "Short (< median KB)",
+        "n": 50,
+        "mean": 4.58,
+        "sd": 5.6101,
+        "se": 0.7934,
+        "z_calc": -0.5294,
+        "reject_H0_at_05": false
+      },
+      "open_articles": {
+        "group": "Open (Unprotected)",
+        "n": 47,
+        "mean": 5.5106,
+        "sd": 5.3927,
+        "se": 0.7866,
+        "z_calc": 0.6492,
+        "reject_H0_at_05": false
+      },
+      "protected_articles": {
+        "group": "Already Protected",
+        "n": 53,
+        "mean": 9.3208,
+        "sd": 13.3341,
+        "se": 1.8316,
+        "z_calc": 2.359,
+        "reject_H0_at_05": true
+      }
+    }
+  },
+  "correlation_and_regression": {
+    "primary_size_vs_edits": {
+      "pearson_r": 0.3598,
+      "pearson_strength_mumtaz": "Intermediate",
+      "spearman_rs": 0.4601,
+      "spearman_strength_mumtaz": "Intermediate",
+      "r_squared": 0.1295,
+      "r_squared_pct": 12.95,
+      "ols_intercept_a": 1.6367,
+      "ols_slope_b": 0.0495,
+      "edits_per_100kb": 4.95,
+      "std_error_of_estimate_se": 9.8601,
+      "size_kb_crossing_10_edits": 169.0,
+      "observed_x_range_kb": [
+        17.43,
+        362.15
+      ],
+      "in_range_predictions": [
+        {
+          "size_kb": 50,
+          "predicted_edits_30d": 4.11
+        },
+        {
+          "size_kb": 100,
+          "predicted_edits_30d": 6.59
+        },
+        {
+          "size_kb": 150,
+          "predicted_edits_30d": 9.06
+        },
+        {
+          "size_kb": 170,
+          "predicted_edits_30d": 10.05
+        },
+        {
+          "size_kb": 200,
+          "predicted_edits_30d": 11.54
+        },
+        {
+          "size_kb": 250,
+          "predicted_edits_30d": 14.01
+        },
+        {
+          "size_kb": 300,
+          "predicted_edits_30d": 16.49
+        },
+        {
+          "size_kb": 350,
+          "predicted_edits_30d": 18.96
+        }
+      ],
+      "residual_min": -12.01,
+      "residual_max": 75.39,
+      "sensitivity_without_Ali_pearson_r": 0.4776,
+      "sensitivity_without_Ali_spearman_rs": 0.4519,
+      "sums_for_manual_check": {
+        "sum_x": 11906.85,
+        "sum_y": 753.0,
+        "sum_xy": 118290.07,
+        "sum_x2": 1996202.74,
+        "sum_y2": 16615.0
+      }
+    },
+    "secondary_pairs": {
+      "size_vs_unique_editors": {
+        "pearson_r": 0.4948,
+        "pearson_strength": "Intermediate",
+        "spearman_rs": 0.4982,
+        "spearman_strength": "Intermediate"
+      },
+      "edits_vs_unique_editors": {
+        "pearson_r": 0.576,
+        "pearson_strength": "Intermediate",
+        "spearman_rs": 0.8618,
+        "spearman_strength": "Strong"
+      },
+      "edits_vs_reverted_edits": {
+        "pearson_r": 0.3307,
+        "pearson_strength": "Intermediate",
+        "spearman_rs": 0.4514,
+        "spearman_strength": "Intermediate"
+      }
+    }
+  },
+  "policy_evaluation": {
+    "open_total": 47,
+    "protected_total": 53,
+    "open_total_reverts": 45,
+    "open_total_anon": 33,
+    "protected_total_reverts": 44,
+    "protected_total_anon": 0,
+    "tier1_proactive_lock_count": 6,
+    "tier1_pct_of_open": 12.8,
+    "tier1_captures_open_reverts_pct": 42.2,
+    "tier1_captures_open_anon_pct": 33.3,
+    "tier1_articles": [
+      {
+        "title": "Rock music",
+        "size_kb": 202.75,
+        "edits_30d": 16,
+        "unique_editors": 11,
+        "anon_edits": 2,
+        "reverted_edits": 4
+      },
+      {
+        "title": "Knife",
+        "size_kb": 41.35,
+        "edits_30d": 10,
+        "unique_editors": 9,
+        "anon_edits": 3,
+        "reverted_edits": 4
+      },
+      {
+        "title": "Pop music",
+        "size_kb": 49.16,
+        "edits_30d": 10,
+        "unique_editors": 8,
+        "anon_edits": 1,
+        "reverted_edits": 4
+      },
+      {
+        "title": "Arthropod",
+        "size_kb": 144.32,
+        "edits_30d": 9,
+        "unique_editors": 9,
+        "anon_edits": 4,
+        "reverted_edits": 4
+      },
+      {
+        "title": "Imperialism",
+        "size_kb": 143.33,
+        "edits_30d": 9,
+        "unique_editors": 7,
+        "anon_edits": 1,
+        "reverted_edits": 2
+      },
+      {
+        "title": "Abiogenesis",
+        "size_kb": 190.03,
+        "edits_30d": 10,
+        "unique_editors": 6,
+        "anon_edits": 0,
+        "reverted_edits": 1
+      }
+    ],
+    "tier2_watchlist_count": 13,
+    "tier2_articles": [
+      {
+        "title": "Mathematical proof",
+        "size_kb": 46.75,
+        "edits_30d": 32,
+        "unique_editors": 1,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Paleontology",
+        "size_kb": 103.7,
+        "edits_30d": 14,
+        "unique_editors": 3,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Miguel de Cervantes",
+        "size_kb": 57.2,
+        "edits_30d": 10,
+        "unique_editors": 8,
+        "anon_edits": 1,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Ecology",
+        "size_kb": 143.28,
+        "edits_30d": 9,
+        "unique_editors": 8,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Afterlife",
+        "size_kb": 129.17,
+        "edits_30d": 7,
+        "unique_editors": 6,
+        "anon_edits": 2,
+        "reverted_edits": 2
+      },
+      {
+        "title": "Rembrandt",
+        "size_kb": 115.89,
+        "edits_30d": 6,
+        "unique_editors": 3,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Geology",
+        "size_kb": 111.85,
+        "edits_30d": 5,
+        "unique_editors": 4,
+        "anon_edits": 0,
+        "reverted_edits": 1
+      },
+      {
+        "title": "Metaphysics",
+        "size_kb": 170.37,
+        "edits_30d": 5,
+        "unique_editors": 5,
+        "anon_edits": 2,
+        "reverted_edits": 2
+      },
+      {
+        "title": "Optics",
+        "size_kb": 109.25,
+        "edits_30d": 5,
+        "unique_editors": 3,
+        "anon_edits": 1,
+        "reverted_edits": 0
+      },
+      {
+        "title": "History of art",
+        "size_kb": 233.28,
+        "edits_30d": 4,
+        "unique_editors": 4,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Amazon River",
+        "size_kb": 150.77,
+        "edits_30d": 3,
+        "unique_editors": 3,
+        "anon_edits": 1,
+        "reverted_edits": 1
+      },
+      {
+        "title": "Logic",
+        "size_kb": 145.91,
+        "edits_30d": 1,
+        "unique_editors": 1,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      },
+      {
+        "title": "Museum",
+        "size_kb": 103.44,
+        "edits_30d": 1,
+        "unique_editors": 1,
+        "anon_edits": 0,
+        "reverted_edits": 0
+      }
+    ],
+    "tier3_keep_open_count": 28,
+    "tier3_pct_of_open": 59.6,
+    "tier1_and_2_captures_open_reverts_pct": 55.6
+  }
+}
