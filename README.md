@@ -1,6 +1,6 @@
 # WikiGuard — Wiki Reliability Index
 
-**WikiGuard** is a live Wikipedia article reliability & protection analyzer powered by a statistical study of **100 English Wikipedia Level-3 Vital Articles** (*"When Should Wikipedia Lock an Article? A Statistical Study of Article Size and Edit Storms"*). It combines real-time MediaWiki API inspection with a 3-tier protection policy to identify edit storms, reverted edits, and unregistered-editor risk without over-locking benign pages.
+**WikiGuard** is a live Wikipedia article reliability & protection analyzer powered by a statistical study of **English Wikipedia Level-3 Vital Articles** (*"When Should Wikipedia Lock an Article? A Statistical Study of Article Size and Edit Storms"*). It combines real-time MediaWiki API inspection with a 3-tier protection policy to identify edit storms, reverted edits, and unregistered-editor risk without over-locking benign pages.
 
 Built for **MA301 — Probability & Statistics** (Section F25-CS-A, Fall 2026, NASTP Institute of Information Technology), supervised by Dr. Muhammad Mumtaz.
 
